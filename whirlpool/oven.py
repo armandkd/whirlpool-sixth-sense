@@ -169,7 +169,7 @@ class Oven(Appliance, ABC):
     @abstractmethod
     async def set_cook(
         self,
-        target_temp: float,
+        target_temp: float | None,
         mode: CookMode = CookMode.Bake,
         cavity: Cavity = Cavity.Upper,
         rapid_preheat: bool | None = None,
@@ -179,6 +179,9 @@ class Oven(Appliance, ABC):
         preheat: bool | None = None,
     ) -> CommandResult:
         """Start or modify a cook.
+
+        A `target_temp` of None leaves the temperature out of the command, for
+        modes that don't take one, such as Keep Warm and Defrost on some ovens.
 
         `preheat` sets the cook's preheat setting; None leaves it out of the
         command. Some ovens turn preheat off when a modify leaves it out, so to

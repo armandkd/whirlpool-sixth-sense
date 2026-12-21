@@ -94,7 +94,7 @@ class Oven(BaseOven, Appliance):
     @override
     async def set_cook(
         self,
-        target_temp: float,
+        target_temp: float | None,
         mode: CookMode = CookMode.Bake,
         cavity: Cavity = Cavity.Upper,
         rapid_preheat: bool | None = None,

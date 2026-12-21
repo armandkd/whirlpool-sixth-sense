@@ -326,7 +326,7 @@ class Oven(BaseOven, Appliance[OvenCapabilityProfile]):
     @override
     async def set_cook(
         self,
-        target_temp: float,
+        target_temp: float | None,
         mode: CookMode = CookMode.Bake,
         cavity: Cavity = Cavity.Upper,
         rapid_preheat: bool | None = None,
@@ -338,8 +338,11 @@ class Oven(BaseOven, Appliance[OvenCapabilityProfile]):
         cavity_prefix = CAVITY_PREFIX_MAP[cavity] + "_"
         attrs: dict[str, str] = {
             cavity_prefix + ATTR_POSTFIX_COOK_MODE: COOK_MODE_MAP[mode],
-            cavity_prefix + ATTR_POSTFIX_TARGET_TEMP: str(round(target_temp * 10)),
         }
+        if target_temp is not None:
+            attrs[cavity_prefix + ATTR_POSTFIX_TARGET_TEMP] = str(
+                round(target_temp * 10)
+            )
         if preheat is not None:
             # Must come before the operation: the oven ignores it otherwise
             attrs[cavity_prefix + ATTR_POSTFIX_PREHEAT] = self.bool_to_attr_value(

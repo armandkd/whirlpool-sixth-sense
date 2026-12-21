@@ -170,6 +170,14 @@ async def test_cook_mode_values(
         ),
         (
             Oven.set_cook,
+            {"mode": CookMode.KeepWarm, "target_temp": None},
+            {
+                "OvenUpperCavity_CycleSetCommonMode": "24",
+                "OvenUpperCavity_OpSetOperations": "2",
+            },
+        ),
+        (
+            Oven.set_cook,
             {"mode": CookMode.AirFry, "cavity": Cavity.Upper, "target_temp": 260},
             {
                 "OvenUpperCavity_CycleSetCommonMode": "41",
