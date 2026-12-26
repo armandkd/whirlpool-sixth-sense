@@ -97,6 +97,10 @@ class Oven(BaseOven, Appliance):
         raise NotImplementedError()
 
     @override
+    def get_cycle(self, cavity: Cavity = Cavity.Upper) -> Cycle | None:
+        raise NotImplementedError()
+
+    @override
     async def start_cycle(
         self,
         cycle: Cycle | str,
